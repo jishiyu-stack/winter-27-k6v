@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>和你一起跨年 · 2027</title>
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow,noarchive,noimageindex">
+<meta name="theme-color" content="#201534">
+<link rel="icon" href="data:,">
+<style>
+body.awaiting{background:#191434}
+body.awaiting>:not(#arrival){display:none!important}
+#arrival{position:fixed;inset:0;z-index:99;display:flex;justify-content:center;align-items:center;flex-direction:column;isolation:isolate;gap:clamp(12px,2.3vh,25px);text-align:center;background:radial-gradient(ellipse at 52% 68%,#a04364,#592852 39%,#251a44 73%,#10132f);font:16px/1.7 var(--rounded);color:#ffe4da;padding:22px}
+#arrival:before{content:"";position:absolute;inset:0;z-index:-1;background-image:radial-gradient(#ffe3ac 1px,transparent 1.5px),radial-gradient(#ffc2c24a 1px,transparent 2px);background-size:115px 103px,73px 65px;background-position:10px 10px,27px 29px;opacity:.55}
+#arrival .stamp{font:italic 20px/1 Georgia;color:#ffe19d;letter-spacing:.36em}
+#arrival h1{font:700 clamp(28px,min(9.6vw,6.7vh),68px)/1.3 var(--pk-font);letter-spacing:.08em;color:#ffedc3;text-shadow:0 2px 3px #390e34}
+#arrival svg{width:min(55vw,36vh,275px);height:auto;filter:drop-shadow(0 13px 18px #240e348c)}
+#arrival p{font-size:16px;letter-spacing:.06em;max-width:21em}
+#loadRail{border-radius:10px;width:min(58vw,260px);height:5px;background:#ffdee330;overflow:hidden}
+#loadRail span{display:block;width:0;height:100%;background:linear-gradient(90deg,#ff97be,#ffe7ad);transition:width .25s}
+#loadRetry{border-radius:40px;padding:9px 28px;border:1px solid #f4c693;background:#ab3458}
+</style>
+
+<style>
+:root{--rounded:"PingFang SC","Microsoft Yahei",sans-serif;--pk-font:"Songti SC",STSong,"SimSun",serif}
+*{box-sizing:border-box}html,body{background:#201534;color:#ffe5df;margin:0}
+[hidden]{display:none!important}
+#arrival{min-height:100%;height:auto;overflow:auto;gap:clamp(9px,2vh,20px)}
+h1,p{margin:0}button,input{font:inherit;color:inherit}button{cursor:pointer}
+#arrival svg{width:min(49vw,27vh,250px)}
+#entry{display:flex;flex-direction:column;align-items:center;gap:12px;width:min(340px,100%)}
+#entry input{width:100%;text-align:center;border:1px solid #ffe9c7a1;background:#2b122773;border-radius:14px;font-size:16px;padding:12px 6px}
+input::placeholder{color:#f8d2ca}
+#entry button{font-weight:600;color:#74263e;background:linear-gradient(#ffefd6,#ffc1ce);border:1px solid #ffe8a9;border-radius:30px;min-width:130px;padding:9px 24px}
+#help{color:#eed8ed;font-size:14px;max-width:26em}
+#loadRail span{transition:width .2s ease-out}
+@media(max-height:480px){#arrival svg{display:none}#arrival{justify-content:flex-start;padding-top:18px}}
+</style></head>
+<body class="awaiting">
+
+<div id="arrival">
+  <div class="stamp">✧　2027　✧</div>
+  <h1>和你一起跨年</h1>
+  <svg viewBox="0 0 240 192" aria-hidden="true">
+    <defs><linearGradient id="postpink" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#fff9df"/><stop offset="1" stop-color="#ffc2bb"/></linearGradient><radialGradient id="rose27" cx=".4" cy=".22" r=".75"><stop stop-color="#ffadb6"/><stop offset="1" stop-color="#cf3058"/></radialGradient></defs>
+    <g transform="rotate(-8 120 90)" stroke="#ffe4ab" stroke-width="3" stroke-linejoin="round">
+      <rect x="26" y="36" width="188" height="124" rx="10" fill="#e88c95"/>
+      <path d="M28 154L115 84Q120 80 125 84L212 154Q210 160 204 160H36Q28 160 28 154Z" fill="url(#postpink)"/>
+      <path d="M27 42Q28 36 37 36H203Q210 36 213 42L127 110Q120 116 113 110Z" fill="url(#postpink)"/>
+      <circle cx="120" cy="101" r="23" fill="url(#rose27)"/><path fill="#fff1bf" stroke="none" d="M120 114C85 92 116 85 120 97C124 85 155 92 120 114"/>
+    </g>
+    <path fill="#ffdf9d" d="M25 10l3 13 12 4-12 3-3 14-4-14-12-3 12-4zM219 146l3 11 11 3-11 4-3 12-3-12-12-4 12-3z"/>
+  </svg>
+  
+<p id="loadWords" role="status">正在打开贺卡…</p>
+<div id="loadRail" hidden><span></span></div>
+<button type="button" id="loadRetry" hidden>继续加载</button>
+<form id="entry" hidden>
+<input id="paste" type="password" autocapitalize="none" spellcheck="false" autocomplete="off" placeholder="粘贴完整链接或开信码" aria-label="粘贴完整链接或开信码">
+<button type="submit">打开贺卡</button>
+</form>
+<div id="help"></div>
+<noscript>请在手机自带浏览器中打开，允许 JavaScript。</noscript>
+</div>
+<script>
+(function(){
+'use strict';
+var files=[["letter01.dat",921628],["letter02.dat",921628],["letter03.dat",921628],["letter04.dat",921628],["letter05.dat",921628],["letter06.dat",921628],["letter07.dat",921628],["letter08.dat",921628],["letter09.dat",921628],["letter10.dat",921628],["letter11.dat",921628],["letter12.dat",921628],["letter13.dat",921628],["letter14.dat",921628],["letter15.dat",35765]], $=function(id){return document.getElementById(id)};
+var msg=$('loadWords'), form=$('entry'),retry=$('loadRetry'),hint=$('help'),rail=$('loadRail');
+var size=files.reduce(function(t,f){return t+f[1]},0),done=[],partial=[],active=false,token='';
+var raw=new Uint8Array(size-28*files.length);
+function clean(s){
+  var str=String(s).trim().replace(/%23/ig,'#');
+  var match=str.match(/(?:^|#)([A-Za-z0-9_-]{22})(?![A-Za-z0-9_-])/);
+  return match?match[1]:'';
+}
+function promptForKey(reason){
+ form.hidden=false;rail.hidden=retry.hidden=true;msg.textContent=reason;
+ hint.textContent='把收到的整条网址粘贴到上面，或输入 # 后的 22 位字符。';
+}
+function report(){
+ var bytes=partial.reduce(function(a,b){return a+(b||0)},0);
+ var pct=Math.min(99,Math.floor(bytes/size*100));
+ msg.textContent='正在打开贺卡　'+pct+'%';
+ rail.firstElementChild.style.width=pct+'%';
+}
+function fetchOne(i,pass){
+ return new Promise(function(resolve,reject){
+   var xhr=new XMLHttpRequest();partial[i]=0;
+   xhr.open('GET','./'+files[i][0]+(pass?'?try='+pass:''),true);
+   xhr.timeout=38000;xhr.responseType='arraybuffer';
+   xhr.onprogress=function(e){partial[i]=Math.min(e.loaded,files[i][1]);report()};
+   xhr.onload=function(){if(xhr.status===200&&xhr.response&&xhr.response.byteLength===files[i][1])resolve(new Uint8Array(xhr.response));else reject(Error('network'))};
+   xhr.ontimeout=xhr.onerror=xhr.onabort=function(){reject(Error('network'))};
+   xhr.send();
+ })
+}
+async function piece(i,key){
+ const off=files.slice(0,i).reduce((p,v)=>p+v[1]-28,0);
+ for(let pass=0;pass<3;pass++){
+  try{
+   const data=await fetchOne(i,pass);
+   const plain=await window.crypto.subtle.decrypt({name:'AES-GCM',iv:data.subarray(0,12),additionalData:new TextEncoder().encode('winter/2027/'+i)},key,data.subarray(12));
+   raw.set(new Uint8Array(plain),off);partial[i]=data.length;done[i]=true;report();return;
+  }catch(e){
+   if(e.name==='OperationError'||pass===2)throw e;
+   await new Promise(r=>setTimeout(r,800*(pass+1)))
+  }
+ }
+}
+function b64(b){
+ return new Promise(function(resolve,reject){
+  const r=new FileReader();r.onload=function(){resolve(r.result.split(',')[1])};r.onerror=reject;r.readAsDataURL(new Blob([b]));
+ })
+}
+async function openCard(k){
+ if(active)return;
+ if(!window.crypto||!window.crypto.subtle||!window.TextDecoder){
+  form.hidden=rail.hidden=retry.hidden=true;
+  msg.textContent='请用手机自带浏览器打开';
+  hint.textContent='复制收到的完整链接，粘贴到 Safari 或 Chrome 的地址栏。';return;
+ }
+ if(!k){promptForKey('链接末尾缺少开信码');return}
+ active=true;retry.hidden=form.hidden=true;rail.hidden=false;hint.textContent='第一次打开需要一点时间。';
+ if(token!==k){token=k;done=[];partial=[];raw.fill(0)}
+ report();let stage='transfer';
+ try{
+  const secret=Uint8Array.from(atob(k.replace(/-/g,'+').replace(/_/g,'/')+'=='),v=>v.charCodeAt(0))
+  const key=await window.crypto.subtle.importKey('raw',secret,{name:'AES-GCM'},false,['decrypt'])
+  if(!done[0])await piece(0,key)
+  let next=1,error;
+  async function run(){
+   while(next<files.length&&!error){
+    const i=next++;if(done[i])continue;
+    try{await piece(i,key)}catch(e){error=e}
+   }
+  }
+  await Promise.all([run(),run(),run(),run()]);if(error)throw error;
+  stage='open';msg.textContent='贺卡已送达';hint.textContent='';
+  const pos=4+new DataView(raw.buffer).getUint32(0)
+  const {a,c,lengths,content}=JSON.parse(new TextDecoder().decode(raw.subarray(4,pos)))
+  let cursor=pos;
+  const values=await Promise.all(lengths.map(n=>{const b=raw.subarray(cursor,cursor+n);cursor+=n;return b64(b)}));
+  for(const j in a)if(Number.isInteger(a[j].asset))a[j]=values[a[j].asset]
+  for(const p of c.photos)p.src=p.src.prefix+','+values[p.src.asset]
+  const html=content.replace('__HOLIDAY_CONFIG__',()=>JSON.stringify(c).replace(/</g,'\\u003c')).replace('__HOLIDAY_ASSETS__',()=>JSON.stringify(a).replace(/</g,'\\u003c'))
+  if(location.hash!=='#'+k)try{history.replaceState(null,'',location.pathname+'#'+k)}catch(ignore){}
+  raw=null;
+  document.open();document.write(html);document.close()
+ }catch(e){
+  if(e.name==='OperationError')promptForKey('开信码不匹配，请再粘贴一次。');
+  else if(stage==='transfer'){
+   msg.textContent='网络暂时没连上';hint.textContent='已加载的部分还在。检查网络后点继续。';retry.hidden=false
+  }else{
+   msg.textContent='暂时无法显示贺卡';hint.textContent='请复制完整链接到手机自带浏览器重试。';
+   retry.textContent='重新打开';retry.hidden=false;retry.onclick=()=>location.reload()
+  }
+ }finally{active=false}
+}
+retry.onclick=function(){openCard(token)};
+form.onsubmit=function(e){e.preventDefault();const k=clean($('paste').value);$('paste').value='';openCard(k)};
+window.addEventListener('hashchange',function(){if(!active)openCard(clean(location.hash))});
+openCard(clean(location.hash))
+})();
+
+</script>
+</body></html>
